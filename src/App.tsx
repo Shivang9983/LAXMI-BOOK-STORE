@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 
-// Components
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CategorySection from './components/CategorySection';
@@ -15,68 +14,50 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [showWhatsApp, setShowWhatsApp] = useState(false);
 
   useEffect(() => {
-    // Simulate short loading screen
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1200);
-    return () => clearTimeout(timer);
+    const timer = window.setTimeout(() => setShowWhatsApp(true), 700);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
-    <div className="min-h-screen bg-laxmi-cream font-sans text-laxmi-dark overflow-x-hidden selection:bg-laxmi-maroon selection:text-white">
-      
+    <div className="min-h-screen overflow-x-hidden bg-laxmi-cream font-sans text-laxmi-dark selection:bg-laxmi-maroon selection:text-white">
+      <Navbar />
+
+      <main>
+        <Hero />
+        <CategorySection />
+        <FeaturedBooks />
+        <WhyChooseUs />
+        <AboutStore />
+        <StoreGallery />
+        <Testimonials />
+        <ContactSection />
+      </main>
+
+      <Footer />
+
       <AnimatePresence>
-        {loading && (
-          <motion.div 
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="fixed inset-0 z-[200] bg-laxmi-cream flex flex-col items-center justify-center"
-          >
-            <div className="w-16 h-16 border-4 border-laxmi-beige border-t-laxmi-maroon rounded-full animate-spin mb-4"></div>
-            <h1 className="font-serif font-bold text-2xl text-laxmi-maroon tracking-wider">LAXMI BOOK STORE</h1>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {!loading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
-          <Navbar />
-          
-          <main>
-            <Hero />
-            <CategorySection />
-            <FeaturedBooks />
-            <WhyChooseUs />
-            <AboutStore />
-            <StoreGallery />
-            <Testimonials />
-            <ContactSection />
-          </main>
-
-          <Footer />
-
-          {/* Floating WhatsApp Button */}
+        {showWhatsApp && (
           <motion.a
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 1, type: 'spring', stiffness: 200, damping: 20 }}
-            whileHover={{ scale: 1.1 }}
-            href="#"
-            className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-premium hover:shadow-2xl transition-all"
+            initial={{ opacity: 0, scale: 0, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.96 }}
+            href="https://wa.me/?text=Hello%20Laxmi%20Book%20Store,%20I%20need%20help%20finding%20a%20book."
+            target="_blank"
+            rel="noreferrer"
+            className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_35px_rgba(37,211,102,0.38)] transition-shadow hover:shadow-[0_16px_40px_rgba(37,211,102,0.48)] sm:bottom-7 sm:right-7"
+            aria-label="Chat with Laxmi Book Store on WhatsApp"
             title="Chat on WhatsApp"
           >
-            <MessageCircle size={28} />
+            <MessageCircle size={29} strokeWidth={2.2} />
           </motion.a>
-        </motion.div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
